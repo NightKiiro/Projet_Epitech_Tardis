@@ -1,5 +1,5 @@
 #!/bin/sh
-'''exec' "/home/philippon/pool/data/fin piscine/B-DAT-200-MAR-2-1-tardis-3/venv/bin/python" "$0" "$@"
+'''exec' "/home/nightkiiro/Pool/2e Piscine/B-DAT-200-MAR-2-1-tardis-3/venv/bin/python3" "$0" "$@"
 ' '''
 # -*- coding: utf-8 -*-
 import re
