@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
 import joblib
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -29,27 +28,22 @@ total_trains = df["nombre_de_circulations_prevues"].sum()
 
 st.metric("Délai moyen (min)", f"{avg_delay:.2f}")
 st.metric("Observation totale", total_routes)
-st.metric("Nombre total de trains prévus",  int(total_trains))
+st.metric("Nombre total de trains prévus", int(total_trains))
 
 
 st.header("Distribution des retards")
 
-plt.figure(figsize=(8,5))
+plt.figure(figsize=(8, 5))
 
 fig, ax = plt.subplots()
-sns.histplot(df[target],kde=True)
+sns.histplot(df[target], kde=True)
 plt.xlabel("Délai moyen (min)")
 plt.ylabel("Compte")
 plt.xlim(0, 60)
 
 st.pyplot(fig)
 
-services = (
-    df["service"]
-    .dropna()
-    .astype(str)
-    .str.strip()
-)
+services = df["service"].dropna().astype(str).str.strip()
 
 services = services[services != "0"]
 services = sorted(services.unique())
@@ -95,7 +89,7 @@ if st.button("Prédire"):
             "gare_de_depart": [gare_depart],
             "gare_d_arrivee": [gare_arrivee],
             "duree_moyenne_du_trajet": [duree],
-            "nombre_de_circulations_prevues" : [circulations],
+            "nombre_de_circulations_prevues": [circulations],
             "nombre_de_trains_annules": [annules],
             "nombre_de_trains_en_retard_au_depart": [retard_depart],
         }
