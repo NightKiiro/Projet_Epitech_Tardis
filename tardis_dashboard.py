@@ -112,3 +112,86 @@ if st.button("Prédire le retard"):
 
     prediction = model.predict(input_df)[0]
     st.success(f"Retard moyen prévu: {prediction:.2f} minutes")
+
+
+#### Base du code final 
+
+# import streamlit as st
+# import pandas as pd
+# import joblib
+# import numpy as np
+# import matplotlib.pyplot as plt
+# import seaborn as sns
+
+
+# st.title("Affichage de données et graphiques")
+# st.header("Paramètres")
+# data = pd.read_csv("cleaned_dataset.csv")
+
+# ### Navigation & Saison
+
+# st.sidebar.info("Informations Complémentaires")
+
+# select_service = st.sidebar.selectbox(
+#     "Sélectionner un service", data["Service"].dropna().unique()
+# )
+
+# select_season = st.sidebar.selectbox(
+#     "Sélectionner une saison", data["season"].replace("Unknown", "").dropna().unique()
+#     ) # SUPPRIMER SECTION VIDE
+
+# ### Gare Départ & Arrivée
+
+# data.columns = (data.columns.str.strip()
+#               .str.lower()
+#               .str.replace(" ", "_")
+#               .str.replace("é", "e")
+#               .str.replace("à", "a")
+#               .str.replace("'", "_"))
+
+# data["gare_de_depart"] = (
+#     data["gare_de_depart"]
+#     .astype(str)
+#     .str.strip()
+#     .str.upper()
+#     .str.replace("SAINT", "ST", regex=False))
+
+# data = data.loc[data["gare_de_depart"] != "0"]
+# depart = sorted(data["gare_de_depart"].dropna().unique())
+# st.selectbox("Gare de départ:", depart)
+
+# data["gare_d_arrivee"] = (
+#     data["gare_d_arrivee"]
+#     .astype(str)
+#     .str.strip()
+#     .str.upper()
+#     .str.replace("SAINT", "ST", regex=False)
+# )
+
+# data = data.loc[data["gare_d_arrivee"] != "0"]
+# arrivee = sorted(data["gare_d_arrivee"].dropna().unique())
+# st.selectbox("Gare d'arrivée:", arrivee)
+
+# ### Durée & Nombres
+
+# date = st.text_input("Durée Moyenne Trajet:","")
+# date = st.text_input("Nombre Circulations prévues:","")
+# date = st.text_input("Nombre Trains annulés:","")
+
+# ### Bouton & Tableau des données
+
+# st.button("Click")
+
+# st.header("Tableau des données")
+# st.write(data)
+
+# ### Graphique des données
+
+# st.header("Durée moyenne/Circulation prévues")
+# cat = pd.DataFrame(
+#     np.random.randn(13, 3),
+#     columns=["service", "month", "year"]),
+# st.line_chart(data.set_index("duree_moyenne_du_trajet")["nombre_de_circulations_prevues"])
+
+# ###
+
