@@ -13,7 +13,7 @@ Le projet comprend :
 
 ## 📁 Structure du Projet
 
-.
+.  
 ├── cleaned_dataset.csv  
 ├── model.joblib  
 ├── project_dataset.csv  
