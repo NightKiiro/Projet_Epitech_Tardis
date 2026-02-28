@@ -26,7 +26,7 @@ target = "retard_moyen_des_trains_en_retard_au_depart"
 # Sidebar filter
 st.sidebar.header("Filters")
 
-services = sorted(df["service"].dropna().astype(str).str.strip().unique())
+services = sorted(df["service"].dropna().astype(str).str.strip().unique()) # Trie, Sup NaN, Conv en str, Sup espaces, unique
 
 selected_service = st.sidebar.selectbox("Select Service", services)
 
@@ -35,28 +35,28 @@ filtered_df = df[df["service"] == selected_service]
 # Summary metrics
 st.header("Statistiques récapitulatives")
 
-col1, col2, col3 = st.columns(3)
+col1, col2, col3 = st.columns(3) # Crée une rangée de métrique
 
-col1.metric("Retard moyen (min)", f"{filtered_df[target].mean():.2f}")
+col1.metric("Retard moyen (min)", f"{filtered_df[target].mean():.2f}") # Afficher une moyenne arrondie à 2 décimales
 
-col2.metric("Observations totales", len(filtered_df))
+col2.metric("Observations totales", len(filtered_df)) # Afficher le nb de lignes
 
-punctuality = (filtered_df[target] == 0).mean() * 100
+punctuality = (filtered_df[target] == 0).mean() * 100 # if retard de train == 0 alors train à l'heure
 
 col3.metric("Taux de ponctualité (%)", f"{punctuality:.1f}")
 
 # Delay distribution
 st.header("Distribution des retards")
 
-counts, bin_edges = pd.cut(filtered_df[target], bins=20, retbins=True)
+counts, bin_edges = pd.cut(filtered_df[target], bins=20, retbins=True) # Afficher les retards en 20 intervalles 
 
-hist = counts.value_counts().sort_index()
-bin_centers = [(bin_edges[i] + bin_edges[i + 1]) / 2 for i in range(len(bin_edges) - 1)]
+hist = counts.value_counts().sort_index() # Comte nb de valeurs dans chaque intervalle
+bin_centers = [(bin_edges[i] + bin_edges[i + 1]) / 2 for i in range(len(bin_edges) - 1)] # Calcul de chaque intervalle
 
 chart_df = pd.DataFrame({"Retard (min)": bin_centers, "Compte": hist.values})
 
 st.line_chart(chart_df.set_index("Retard (min)"))
-
+                                                                
 # Prediction section
 st.markdown("---")
 st.header("Prévoir le retard moyen")
@@ -85,9 +85,9 @@ with col1:
         .str.strip()
         .str.upper()
         .str.replace(r"\bSAINT\b", "ST", regex=True)
-    )
+    )                                                              
 
-    gare_arrivee = gare_arrivee[gare_arrivee != "0"]
+    gare_arrivee = gare_arrivee[gare_arrivee != "0"] # Sup 0
     gare_arrivee = sorted(gare_arrivee.unique())
     gare_arrivee = st.selectbox("Gare d'arrivée", gare_arrivee)
 
@@ -110,7 +110,7 @@ if st.button("Prédire le retard"):
         }
     )
 
-    prediction = model.predict(input_df)[0]
+    prediction = model.predict(input_df)[0] # Prédiction avec le model
     st.success(f"Retard moyen prévu: {prediction:.2f} minutes")
 
 
