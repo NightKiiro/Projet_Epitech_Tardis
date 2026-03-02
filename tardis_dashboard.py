@@ -102,7 +102,7 @@ if st.button("Prédire le retard"):
         {
             "service": [service],
             "gare_de_depart": [gare_depart],
-            "gare_darrivee": [gare_arrivee],
+            "gare_d_arrivee": [gare_arrivee],
             "duree_moyenne_du_trajet": [duree],
             "nombre_de_circulations_prevues": [circulations],
             "nombre_de_trains_annules": [annules],
